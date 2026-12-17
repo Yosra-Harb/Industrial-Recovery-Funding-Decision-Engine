@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "programme_code": "pfi_tasdeer_export_challenge",
+  "programme_name_ar": "صندوق تحدي الصادرات",
+  "programme_name_en": "Export Challenge Fund",
+  "policy_version": "1.0.0",
+  "selection_mode": "performance_triggered_first_verified_subject_to_funds",
+  "source": {
+    "authority": "Palestinian Federation of Industries and Tasdeer",
+    "title": "صندوق تحدّي الصادرات",
+    "url": "https://www.pfi.ps/ar/Article/38/%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%AA%D8%AD%D8%AF%D9%91%D9%8A-%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA",
+    "accessed_on": "2026-12-17",
+    "transcription_status": "draft_transcription_requires_owner_verification",
+    "notes": "Historical public notice used to validate the configurable policy model. No invented ranking weights are included."
+  },
+  "funding_limits": {
+    "currency": "USD",
+    "indicative_amount_per_factory": null,
+    "maximum_amount_per_factory": 100000,
+    "minimum_cost_share_percent": null,
+    "total_budget": 1000000
+  },
+  "eligibility_rules": [
+    {"rule_id":"eligible_registration","field":"registration_type","operator":"in","expected":["industrial_enterprise","agribusiness"],"failure_code":"INELIGIBLE_REGISTRATION_TYPE","description_ar":"منشأة صناعية أو أعمال زراعية مسجلة","description_en":"Registered industrial enterprise or agribusiness"},
+    {"rule_id":"export_history","field":"exporting_years","operator":"gte","expected":2,"failure_code":"INSUFFICIENT_EXPORT_HISTORY","description_ar":"خبرة تصدير لا تقل عن سنتين","description_en":"At least two years of export activity"},
+    {"rule_id":"baseline_data","field":"baseline_export_data_available","operator":"eq","expected":true,"failure_code":"NO_EXPORT_BASELINE_DATA","description_ar":"توفر بيانات موثقة لخط أساس الصادرات","description_en":"Verified export baseline data is available"},
+    {"rule_id":"audited_financials","field":"audited_financials_available","operator":"eq","expected":true,"failure_code":"NO_AUDITED_FINANCIALS","description_ar":"توفر تقارير مالية مدققة","description_en":"Audited financial statements are available"},
+    {"rule_id":"tax_compliance","field":"tax_status","operator":"eq","expected":"compliant","failure_code":"TAX_NON_COMPLIANCE","description_ar":"الوضع الضريبي سليم","description_en":"Tax status is compliant"},
+    {"rule_id":"financial_solvency","field":"financially_solvent","operator":"eq","expected":true,"failure_code":"INSUFFICIENT_SOLVENCY","description_ar":"توفر الملاءة المالية","description_en":"The company is financially solvent"},
+    {"rule_id":"results_commitment","field":"accepts_results_based_funding","operator":"eq","expected":true,"failure_code":"NO_RESULTS_BASED_COMMITMENT","description_ar":"الاستعداد لبرنامج قائم على النتائج","description_en":"Accepts results-based funding"},
+    {"rule_id":"due_diligence","field":"due_diligence_passed","operator":"eq","expected":true,"failure_code":"DUE_DILIGENCE_FAILED","description_ar":"اجتياز العناية الواجبة والتحقق والامتثال","description_en":"Passes due diligence, verification, and compliance"},
+    {"rule_id":"no_conflicting_grant","field":"has_conflicting_tasdeer_grant","operator":"eq","expected":false,"failure_code":"CONFLICTING_TASDEER_SUPPORT","description_ar":"عدم تلقي دعم متعارض من منح تصدير الأخرى","description_en":"No conflicting support from another Tasdeer grant"},
+    {"rule_id":"eligible_sector","field":"sector_code","operator":"not_in","expected":["tobacco","alcohol","real_estate","trade_reexport","information_technology"],"failure_code":"EXCLUDED_SECTOR","description_ar":"القطاع غير مستثنى من البرنامج","description_en":"The sector is not excluded by the programme"}
+  ],
+  "evidence_requirements": [
+    {"evidence_code":"completed_application","accepted_statuses":["present","verified"],"description_ar":"نموذج طلب مكتمل","description_en":"Completed application form"},
+    {"evidence_code":"industrial_registration_or_license","accepted_statuses":["verified"],"description_ar":"شهادة تسجيل أو رخصة تشغيل سارية","description_en":"Verified registration certificate or operating licence"},
+    {"evidence_code":"audited_financials_2023_2024","accepted_statuses":["verified"],"description_ar":"تقارير مالية مدققة لعامي 2023 و2024","description_en":"Verified audited financials for 2023 and 2024"},
+    {"evidence_code":"tax_clearance","accepted_statuses":["verified"],"description_ar":"إثبات وضع ضريبي سليم","description_en":"Verified tax clearance"},
+    {"evidence_code":"export_baseline_documents","accepted_statuses":["verified"],"description_ar":"مستندات خط أساس الصادرات","description_en":"Verified export baseline documents"}
+  ],
+  "priority_criteria": [],
+  "scoring_criteria": []
+}
+
