@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "programme_code": "pfi_erp_food_packaging",
+  "programme_name_ar": "دعم منشآت التعبئة والتغليف الملامسة للأغذية",
+  "programme_name_en": "Food-contact packaging enterprise support",
+  "policy_version": "1.0.0",
+  "selection_mode": "competitive_scored_after_eligibility",
+  "source": {
+    "authority": "Palestinian Federation of Industries",
+    "title": "دعوة لتقديم الطلبات للمنشآت الصناعية",
+    "url": "https://www.pfi.ps/ar/877667855676",
+    "accessed_on": "2026-12-17",
+    "transcription_status": "draft_transcription_requires_owner_verification",
+    "notes": "Public notice transcription. Evidence codes and operational field mapping require programme-owner approval before official use."
+  },
+  "funding_limits": {
+    "currency": "USD",
+    "indicative_amount_per_factory": 15000,
+    "maximum_amount_per_factory": null,
+    "minimum_cost_share_percent": 15,
+    "total_budget": null
+  },
+  "eligibility_rules": [
+    {"rule_id":"registered_enterprise","field":"registration_status","operator":"eq","expected":"registered","failure_code":"NOT_LEGALLY_REGISTERED","description_ar":"المنشأة مسجلة قانونياً","description_en":"The enterprise is legally registered"},
+    {"rule_id":"west_bank_location","field":"location_scope","operator":"eq","expected":"west_bank","failure_code":"OUTSIDE_PROGRAMME_GEOGRAPHY","description_ar":"المنشأة في الضفة الغربية","description_en":"The enterprise is located in the West Bank"},
+    {"rule_id":"eligible_size","field":"enterprise_size","operator":"in","expected":["micro","small","medium"],"failure_code":"INELIGIBLE_ENTERPRISE_SIZE","description_ar":"المنشأة متناهية الصغر أو صغيرة أو متوسطة","description_en":"The enterprise is micro, small, or medium"},
+    {"rule_id":"eligible_activity","field":"activity_codes","operator":"contains_any","expected":["food_contact_packaging","paper_solutions_for_food"],"failure_code":"INELIGIBLE_ACTIVITY","description_ar":"النشاط في التعبئة والتغليف أو الحلول الورقية المرتبطة بالغذاء","description_en":"Activity covers food-contact packaging or paper solutions for food"},
+    {"rule_id":"operating_business","field":"operational_status","operator":"eq","expected":"operating","failure_code":"ENTERPRISE_NOT_OPERATING","description_ar":"المنشأة عاملة","description_en":"The enterprise is operating"},
+    {"rule_id":"food_supply_capability","field":"food_sector_supply_capable","operator":"eq","expected":true,"failure_code":"NO_FOOD_SECTOR_SUPPLY_CAPABILITY","description_ar":"قادرة على التوريد لقطاع الأغذية","description_en":"Capable of supplying the food sector"},
+    {"rule_id":"minimum_cost_share","field":"cost_share_percent","operator":"gte","expected":15,"failure_code":"COST_SHARE_BELOW_MINIMUM","description_ar":"المساهمة الذاتية لا تقل عن 15%","description_en":"Cost share is at least 15%"},
+    {"rule_id":"technical_assistance_commitment","field":"accepts_technical_assistance","operator":"eq","expected":true,"failure_code":"NO_TECHNICAL_ASSISTANCE_COMMITMENT","description_ar":"الالتزام بالمساعدة الفنية","description_en":"Commits to technical assistance"},
+    {"rule_id":"investment_plan_commitment","field":"will_prepare_investment_plan","operator":"eq","expected":true,"failure_code":"NO_INVESTMENT_PLAN_COMMITMENT","description_ar":"الالتزام بإعداد خطة استثمار","description_en":"Commits to preparing an investment plan"},
+    {"rule_id":"environment_commitment","field":"environmental_practices_commitment","operator":"eq","expected":true,"failure_code":"NO_ENVIRONMENTAL_COMMITMENT","description_ar":"الاستعداد لتطبيق ممارسات بيئية سليمة","description_en":"Commits to sound environmental practices"},
+    {"rule_id":"safety_commitment","field":"safety_measures_commitment","operator":"eq","expected":true,"failure_code":"NO_SAFETY_COMMITMENT","description_ar":"الاستعداد لتطبيق تدابير السلامة","description_en":"Commits to safety measures"}
+  ],
+  "evidence_requirements": [
+    {"evidence_code":"legal_registration","accepted_statuses":["present","verified"],"description_ar":"إثبات التسجيل القانوني","description_en":"Legal registration evidence"},
+    {"evidence_code":"operating_evidence","accepted_statuses":["present","verified"],"description_ar":"إثبات أن المنشأة عاملة","description_en":"Evidence that the enterprise is operating"},
+    {"evidence_code":"cost_share_commitment","accepted_statuses":["present","verified"],"description_ar":"تعهد المساهمة الذاتية","description_en":"Cost-share commitment"}
+  ],
+  "priority_criteria": [
+    {"criterion_id":"food_clients","field":"has_food_sector_clients","operator":"eq","expected":true,"description_ar":"عملاء حاليون أو محتملون في قطاع الأغذية","description_en":"Current or potential food-sector clients"},
+    {"criterion_id":"growth_or_export","field":"growth_or_export_opportunity","operator":"eq","expected":true,"description_ar":"فرص قوية للنمو أو التصدير","description_en":"Strong growth or export opportunity"},
+    {"criterion_id":"jobs","field":"preserves_or_creates_jobs","operator":"eq","expected":true,"description_ar":"الحفاظ على العمالة أو خلق وظائف","description_en":"Preserves or creates jobs"},
+    {"criterion_id":"women_inclusion","field":"women_inclusion_priority_met","operator":"eq","expected":true,"description_ar":"تشغيل النساء بنسبة 50% فأكثر أو تمثيلهن قيادياً أو التعامل مع موردات إناث","description_en":"At least 50% women employees, women in leadership, or women suppliers"},
+    {"criterion_id":"local_inputs","field":"uses_local_supply_chain","operator":"eq","expected":true,"description_ar":"الاعتماد على سلاسل التوريد والمواد الخام المحلية","description_en":"Uses local supply chains and raw materials"}
+  ],
+  "scoring_criteria": []
+}
+
